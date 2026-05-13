@@ -1,79 +1,251 @@
-# ForecastIQ - AI Sales Forecasting Platform
+# ForecastIQ – AI Sales Forecasting Platform
 
-ForecastIQ is a production-ready, full-stack AI-powered time series forecasting web application. It predicts the next 8 weeks of sales for different states using historical sales data by training multiple models (ARIMA, Prophet, XGBoost, LSTM) and automatically selecting the best one based on performance metrics (RMSE, MAE, MAPE).
+Production-style AI forecasting platform with FastAPI, React, XGBoost, Prophet, ARIMA, and LSTM featuring automated model selection, REST APIs, and interactive analytics dashboards.
 
-## Features
+ForecastIQ is a production-ready, full-stack AI-powered time series forecasting web application designed to predict the next 8 weeks of sales across multiple states using historical sales data.
 
-- **Automated Data Pipeline**: Loads, cleans, and engineers features (lag, rolling, calendar) from sales data.
-- **AutoML Capabilities**: Trains multiple models (ARIMA, Prophet, XGBoost, LSTM) and selects the best performing one.
-- **Enterprise Dashboard**: Modern glassmorphism UI with interactive charts (Recharts) and Framer Motion animations.
-- **Model Comparison**: View and compare model performances with detailed metrics.
-- **API Playground**: Test FastAPI endpoints directly from the UI.
-- **Dark/Light Mode**: Fully responsive theme support.
+The platform trains and compares multiple forecasting models including ARIMA, Prophet, XGBoost, and LSTM, and automatically selects the best-performing model using RMSE, MAE, and MAPE evaluation metrics.
 
-## Architecture
+The application combines machine learning, REST APIs, and interactive analytics dashboards to simulate a real-world enterprise forecasting system.
 
-- **Backend**: Python, FastAPI, Pandas, Scikit-learn, XGBoost, Prophet, TensorFlow/Keras.
-- **Frontend**: React 19, Vite, TailwindCSS v4, Recharts, Framer Motion, Lucide React.
-- **Storage**: Lightweight file-based storage (`backend/data/`, `backend/models/`, `backend/outputs/`).
+---
 
-## Project Structure
+# Features
+
+- Automated data preprocessing and feature engineering
+- Multi-model forecasting pipeline
+- Automated best-model selection
+- Forecast confidence interval visualization
+- Interactive analytics dashboard
+- Model comparison analytics
+- API Playground for endpoint testing
+- Swagger/OpenAPI documentation
+- CSV forecast export
+- Dark/Light mode support
+- Responsive glassmorphism UI
+- Production-style modular architecture
+
+---
+
+# Tech Stack
+
+## Backend
+
+- Python
+- FastAPI
+- Pandas
+- NumPy
+- Scikit-learn
+- Statsmodels
+- Prophet
+- XGBoost
+- TensorFlow/Keras
+
+## Frontend
+
+- React 19
+- Vite
+- TailwindCSS v4
+- Recharts
+- Framer Motion
+- Lucide React
+
+## Storage
+
+- Lightweight file-based storage
+- `backend/data/`
+- `backend/models/`
+- `backend/outputs/`
+
+---
+
+# Project Structure
 
 ```text
-QuikHyre/
+ForecastIQ/
 ├── backend/
-│   ├── data/                 # Place sales_data.csv here
+│   ├── data/                 # Dataset files
 │   ├── models/               # Saved ML models (.pkl, .h5)
-│   ├── outputs/              # Forecast outputs (.json)
+│   ├── outputs/              # Forecast outputs (.json, .csv)
 │   ├── routes/               # FastAPI endpoints
-│   ├── services/             # Data processing and ML logic
+│   ├── services/             # Data processing & ML logic
 │   ├── utils/                # Helper functions
 │   ├── main.py               # FastAPI application entry point
 │   └── requirements.txt      # Python dependencies
+│
 ├── frontend/
 │   ├── src/
 │   │   ├── components/       # Reusable React components
-│   │   ├── context/          # React contexts (Theme, Toast)
-│   │   ├── pages/            # Page components
+│   │   ├── context/          # Theme & Toast contexts
+│   │   ├── pages/            # Dashboard pages
 │   │   ├── App.jsx           # Routing
 │   │   ├── main.jsx          # Entry point
 │   │   └── index.css         # TailwindCSS styles
-│   ├── package.json          # Node dependencies
-│   └── vite.config.js        # Vite & Tailwind configuration
+│   │
+│   ├── package.json
+│   └── vite.config.js
+│
+├── docs/
 └── README.md
 ```
 
-## Running Locally
+---
 
-### Backend Setup
+# Running Locally
 
-1. Open a terminal and navigate to the root directory.
-2. Install Python dependencies:
-   ```bash
-   pip install -r backend/requirements.txt
-   ```
-3. Start the FastAPI server:
-   ```bash
-   uvicorn backend.main:app --reload --port 8000
-   ```
-   *The backend will be available at http://localhost:8000*
+## Backend Setup
 
-### Frontend Setup
+Install backend dependencies:
 
-1. Open a new terminal and navigate to the `frontend` directory:
-   ```bash
-   cd frontend
-   ```
-2. Start the Vite development server (dependencies are already installed):
-   ```bash
-   npm run dev
-   ```
-   *The frontend will be available at http://localhost:5173*
+```bash
+pip install -r backend/requirements.txt
+```
 
-## Usage Guide
+Start FastAPI server:
 
-1. **Login**: Use the default credentials (or just click Sign In) on the modern split-screen login page.
-2. **Data Pipeline**: Go to the "Pipeline" tab and click "Run Full Pipeline" to start training models on your dataset. *Note: LSTM and Prophet training may take several minutes.*
-3. **Dashboard**: View executive KPIs and model distributions.
-4. **Forecast**: Visualize the 8-week predictions for each state using the selected best model.
-5. **Compare**: Compare RMSE, MAE, and MAPE across all trained models.
+```bash
+uvicorn backend.main:app --reload --port 8000
+```
+
+Backend URL:
+
+```text
+http://localhost:8000
+```
+
+Swagger Docs:
+
+```text
+http://localhost:8000/docs
+```
+
+---
+
+## Frontend Setup
+
+Navigate to frontend:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run Vite development server:
+
+```bash
+npm run dev
+```
+
+Frontend URL:
+
+```text
+http://localhost:5173
+```
+
+---
+
+# Usage Guide
+
+## Login
+
+Use the default login page to access the dashboard.
+
+## Data Pipeline
+
+Navigate to the **Pipeline** page and click:
+
+```text
+Run Full Pipeline
+```
+
+to:
+- preprocess data
+- engineer features
+- train forecasting models
+- evaluate metrics
+- select the best model
+
+> Note: LSTM and Prophet training may take several minutes depending on system performance.
+
+## Dashboard
+
+View:
+- forecasting KPIs
+- model distribution
+- performance summaries
+- analytics charts
+
+## Forecast Page
+
+Visualize:
+- 8-week predictions
+- historical vs forecast trends
+- confidence intervals
+- state-wise forecasts
+
+## Compare Page
+
+Compare:
+- RMSE
+- MAE
+- MAPE
+- model performance across all forecasting approaches
+
+---
+
+# Forecasting Models
+
+- ARIMA / SARIMA
+- Facebook Prophet
+- XGBoost
+- LSTM Neural Networks
+
+---
+
+# Key Features
+
+- Automated best-model selection
+- Forecast confidence intervals
+- Model caching
+- CSV forecast export
+- Interactive dashboards
+- REST API architecture
+- Swagger/OpenAPI support
+- Real-time workflow visualization
+- Responsive enterprise UI/UX
+
+---
+
+# Documentation
+
+Detailed project documentation and implementation report:
+
+Project Documentation: https://docs.google.com/document/d/1AlMOCi3dlAXOd-XVJB_y7mNNFCbFpfTyPN-SlHomIvk/edit?usp=sharing
+
+---
+
+# Future Improvements
+
+- Cloud deployment
+- Authentication system
+- Real-time streaming forecasts
+- Distributed model training
+- Hyperparameter optimization
+- Advanced transformer forecasting models
+
+---
+
+# Author
+
+Sri Lakshmi
+
+---
+
+# License
+
+This project was developed for educational and assessment purposes.
